@@ -8,6 +8,7 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 - `modbus_unauthorized_write.yml` — Sigma detection rule
 - `IR_Report.md` — NIST/IEC 62443 aligned Incident Response report
 - `screenshots/wireshark_modbus_attack.png` — Wireshark evidence
+- `[Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack.png)
 
 ## MITRE ATT&CK for ICS Mapping
 | Behavior | Field | Technique |
