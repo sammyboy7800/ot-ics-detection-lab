@@ -1,0 +1,25 @@
+﻿title: Unauthorized Modbus Write Single Register (FC06)
+id: 5f3c78e9-2b1a-4c1a-9d0f-8b7a6c5d4e3f
+status: experimental
+description: Detects an unauthorized Modbus FC06 (Write Single Register) command targeting PLC setpoints.
+references:
+    - https://attack.mitre.org/techniques/T1692/001/
+    - https://attack.mitre.org/techniques/T0836/
+author: Samson Oragbon
+date: 2026/12/13
+tags:
+    - attack.impact
+    - attack.t1692.001
+    - attack.t0836
+logsource:
+    product: zeek
+    service: modbus
+detection:
+    selection:
+        modbus.func_code: 6
+    filter_authorized_hmi:
+        src_ip: "172.22.0.6" # Replace with authorized HMI/EWS IP in production
+    condition: selection and not filter_authorized_hmi
+falsepositives:
+    - Legitimate engineering changes from an authorized HMI
+level: high

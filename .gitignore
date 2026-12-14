@@ -1,0 +1,26 @@
+# Credentials
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Media (uploaded via GitHub Releases, not committed)
+media/
+
+# Docker volumes (runtime data)
+opensearch_data/
+
+# Runtime logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
