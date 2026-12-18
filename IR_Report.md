@@ -64,5 +64,5 @@ Packet #4 shows the malicious query and Packet #6 confirms the PLC accepted and 
 ## DNP3 Direct Operate (FC5) Evidence
 | Observed Behavior | Protocol / Field | ATT&CK for ICS Technique | Tactic | Evidence |
 | :--- | :--- | :--- | :--- | :--- |
-| Unauthorized Direct Operate (no prior Select) | `dnp3.al.func == 5` | **T0855** Unauthorized Command Message | Impact | `dnp3_direct_operate.pcap` (Pkt 4) |
+| Unauthorized Direct Operate (no prior Select) | `dnp3.al.func == 5` | **T1692.001** Unauthorized Command Message | Impact | `dnp3_direct_operate.pcap` (Pkt 4) |
 | CROB actuation attempt | `Group 12 Var 1 (CROB)` | **T0836** Modify Parameter | Impact | Wireshark DNP3 analysis |

@@ -3,13 +3,13 @@ id: 8a4b2c1d-9e7f-4a3b-b6c5-2d1e0f9a8b7c
 status: experimental
 description: Detects DNP3 Direct Operate (Function Code 5) commands from unauthorized sources without a preceding Select.
 references:
-    - https://attack.mitre.org/techniques/T0855/
+    - https://attack.mitre.org/techniques/t1692.001/
     - https://attack.mitre.org/techniques/T0836/
 author: Samson Oragbon
 date: 2026/12/18
 tags:
     - attack.impact
-    - attack.t0855
+    - attack.t1692.001
     - attack.t0836
 logsource:
     product: zeek

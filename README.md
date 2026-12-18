@@ -18,7 +18,7 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 
 ## DNP3 Coverage
 - `dnp3_direct_operate.pcap` — DNP3 Direct Operate (FC5) PCAP evidence
-- `dnp3_direct_operate.yml` — Sigma rule mapped to **T0855** and **T0836**
+- `dnp3_direct_operate.yml` — Sigma rule mapped to **T1692.001** and **T0836**
 - `screenshots/wireshark_dnp3_direct_operate.png` — Wireshark evidence
 
 ![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate.png)
