@@ -4,9 +4,9 @@
 Docker-based OT lab modeled on a utility water booster station using OpenPLC, Zeek, Suricata, and Wazuh. Simulated unauthenticated Modbus/TCP FC06 and DNP3 Direct Operate (FC05) attacks and produced protocol-level detection rules, PCAP evidence, and incident response documentation.
 
 ## Artifacts
-- `attack_modbus.pcap` — Forensic PCAP evidence (884 bytes, 10 packets)
-- `modbus_unauthorized_write.yml` — Sigma detection rule
-- `IR_Report.md` — NIST/IEC 62443 aligned Incident Response report
+- `pcaps/attack_modbus.pcap` — Forensic PCAP evidence (884 bytes, 10 packets)
+- `detections/modbus_unauthorized_write.yml` — Sigma detection rule
+- `reports/IR_Report.md` — NIST/IEC 62443 aligned Incident Response report
 - `screenshots/wireshark_modbus_attack.png` — Wireshark evidence
 - `![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack.png)
 
@@ -17,8 +17,8 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 | Setpoint manipulation | Register 0 = 0 | **T0836** Modify Parameter |
 
 ## DNP3 Coverage
-- `dnp3_direct_operate.pcap` — DNP3 Direct Operate (FC5) PCAP evidence
-- `dnp3_direct_operate.yml` — Sigma rule mapped to **T1692.001** and **T0836**
+- `pcaps/dnp3_direct_operate.pcap` — DNP3 Direct Operate (FC5) PCAP evidence
+- `detections/dnp3_direct_operate.yml` — Sigma rule mapped to **T1692.001** and **T0836**
 - `screenshots/wireshark_dnp3_direct_operate.png` — Wireshark evidence
 
 ![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate.png)
