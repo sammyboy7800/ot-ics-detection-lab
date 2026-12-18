@@ -1,0 +1,25 @@
+﻿title: Unauthorized DNP3 Direct Operate Command (FC05)
+id: 8a4b2c1d-9e7f-4a3b-b6c5-2d1e0f9a8b7c
+status: experimental
+description: Detects DNP3 Direct Operate (Function Code 5) commands from unauthorized sources without a preceding Select.
+references:
+    - https://attack.mitre.org/techniques/T0855/
+    - https://attack.mitre.org/techniques/T0836/
+author: Samson Oragbon
+date: 2026/12/18
+tags:
+    - attack.impact
+    - attack.t0855
+    - attack.t0836
+logsource:
+    product: zeek
+    service: dnp3
+detection:
+    selection:
+        dnp3.al.func: 5
+    filter_authorized_master:
+        src_ip: "172.22.0.100"
+    condition: selection and not filter_authorized_master
+falsepositives:
+    - Legitimate SCADA master issuing authorized Direct Operate commands
+level: critical

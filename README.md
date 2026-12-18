@@ -15,3 +15,10 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 |---|---|---|
 | Unauthorized Modbus write | `modbus.func_code == 6` | **T1692.001** Unauthorized Command Message |
 | Setpoint manipulation | Register 0 = 0 | **T0836** Modify Parameter |
+
+## DNP3 Coverage
+- `dnp3_direct_operate.pcap` — DNP3 Direct Operate (FC5) PCAP evidence
+- `dnp3_direct_operate.yml` — Sigma rule mapped to **T0855** and **T0836**
+- `screenshots/wireshark_dnp3_direct_operate.png` — Wireshark evidence
+
+![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate.png)
