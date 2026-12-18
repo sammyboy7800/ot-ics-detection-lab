@@ -1,0 +1,5 @@
+﻿# Exclude packet captures from GitHub language statistics
+*.pcap linguist-detectable=false
+*.pcapng linguist-detectable=false
+*.pcap binary
+*.pcapng binary
