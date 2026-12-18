@@ -22,3 +22,11 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 - `screenshots/wireshark_dnp3_direct_operate.png` — Wireshark evidence
 
 ![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate.png)
+
+## Detection Validation (Suricata Alert)
+Suricata detected the Modbus FC06 write during offline PCAP replay:
+
+```text
+[1:9000002:2] ICS Modbus Write Single Register
+{TCP} 172.22.0.6:40904 -> 172.22.0.4:502
+https://screenshots/suricata_alert.png
