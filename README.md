@@ -1,4 +1,4 @@
-﻿# OT/ICS Detection Lab: Modbus Attack Simulation & Detection Engineering
+﻿# OT/ICS Detection Lab: Modbus & DNP3 Attack Simulation & Detection Engineering
 
 ## Overview
 Docker-based OT lab modeled on a utility water booster station using OpenPLC, Zeek, Suricata, and Wazuh. Simulated an unauthenticated Modbus/TCP FC06 attack and produced protocol-level detection rules and incident response documentation.
@@ -8,7 +8,7 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 - `modbus_unauthorized_write.yml` — Sigma detection rule
 - `IR_Report.md` — NIST/IEC 62443 aligned Incident Response report
 - `screenshots/wireshark_modbus_attack.png` — Wireshark evidence
-- `[Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack.png)
+- `![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack.png)
 
 ## MITRE ATT&CK for ICS Mapping
 | Behavior | Field | Technique |
