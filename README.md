@@ -1,7 +1,7 @@
 ﻿# OT/ICS Detection Lab: Modbus & DNP3 Attack Simulation & Detection Engineering
 
 ## Overview
-Docker-based OT lab modeled on a utility water booster station using OpenPLC, Zeek, Suricata, and Wazuh. Simulated an unauthenticated Modbus/TCP FC06 attack and produced protocol-level detection rules and incident response documentation.
+Docker-based OT lab modeled on a utility water booster station using OpenPLC, Zeek, Suricata, and Wazuh. Simulated unauthenticated Modbus/TCP FC06 and DNP3 Direct Operate (FC05) attacks and produced protocol-level detection rules, PCAP evidence, and incident response documentation.
 
 ## Artifacts
 - `attack_modbus.pcap` — Forensic PCAP evidence (884 bytes, 10 packets)
