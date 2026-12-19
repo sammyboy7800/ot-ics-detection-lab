@@ -6,3 +6,4 @@ hosts:
       username: admin
       password: SecurePassword123!
       run_as: false
+      verify_ssl: false

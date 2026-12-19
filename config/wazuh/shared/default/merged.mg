@@ -1,18 +1,19 @@
 #default
-!228 ar.conf
+!267 ar.conf
 restart-ossec0 - restart-ossec.sh - 0
 restart-ossec0 - restart-ossec.cmd - 0
 restart-wazuh0 - restart-ossec.sh - 0
 restart-wazuh0 - restart-ossec.cmd - 0
 restart-wazuh0 - restart-wazuh - 0
 restart-wazuh0 - restart-wazuh.exe - 0
-!76 agent.conf
+firewall-drop600 - firewall-drop - 600
+!81 agent.conf
 <agent_config>
 
   <!-- Shared agent configuration here -->
 
 </agent_config>
-!28411 cis_apache2224_rcl.txt
+!28923 cis_apache2224_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -525,7 +526,7 @@ f:$main-conf -> !r:^# && r:limitrequestbody\s+7\d\d\d\d\d;
 f:$main-conf -> !r:^# && r:limitrequestbody\s+8\d\d\d\d\d;
 f:$main-conf -> !r:^# && r:limitrequestbody\s+9\d\d\d\d\d;
 f:$main-conf -> !r:^# && r:limitrequestbody\s+\d\d\d\d\d\d\d+;
-!12576 cis_debian_linux_rcl.txt
+!12779 cis_debian_linux_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -729,7 +730,7 @@ f:/etc/shadow -> r:^\w+::;
 
 [CIS - Debian Linux - 13.11 - Non-root account with uid 0 {CIS: 13.11 Debian Linux} {PCI_DSS: 10.2.5}] [any] [https://benchmarks.cisecurity.org/tools2/linux/CIS_Debian_Benchmark_v1.0.pdf]
 f:/etc/passwd -> !r:^# && !r:^root: && r:^\w+:\w+:0:;
-!7609 cis_mysql5-6_community_rcl.txt
+!7774 cis_mysql5-6_community_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -895,7 +896,7 @@ f:$mysql-cnfs -> !r:validate_password_policy\s*=\s*medium\s*;
 f:$mysql-cnfs -> !r:^# && r:master_info_repository\s*=\s*file;
 f:$mysql-cnfs -> !r:master_info_repository\s*=\s*table;
 f:$mysql-cnfs -> r:master_info_repository\s*$;
-!10297 cis_mysql5-6_enterprise_rcl.txt
+!10512 cis_mysql5-6_enterprise_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -1111,7 +1112,7 @@ f:$mysql-cnfs -> !r:validate_password_policy\s*=\s*medium\s*;
 f:$mysql-cnfs -> !r:^# && r:master_info_repository\s*=\s*file;
 f:$mysql-cnfs -> !r:master_info_repository\s*=\s*table;
 f:$mysql-cnfs -> r:master_info_repository\s*$;
-!35781 cis_rhel5_linux_rcl.txt
+!36633 cis_rhel5_linux_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -1964,7 +1965,7 @@ d:$rc_dirs -> ^S\d\dnamed$;
 
 [CIS - RHEL5 - X.X.X - Disable standard boot services - NetFS Enabled {PCI_DSS: 2.2.2}] [any] [https://benchmarks.cisecurity.org/tools2/linux/CIS_Red_Hat_Enterprise_Linux_5_Benchmark_v2.1.0.pdf]
 d:$rc_dirs -> ^S\d\dnetfs$;
-!33870 cis_rhel6_linux_rcl.txt
+!34664 cis_rhel6_linux_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -2759,7 +2760,7 @@ d:$rc_dirs -> ^S\d\dnamed$;
 
 [CIS - RHEL6 - X.X.X - Disable standard boot services - NetFS Enabled {PCI_DSS: 2.2.2}] [any] [https://benchmarks.cisecurity.org/tools2/linux/CIS_Red_Hat_Enterprise_Linux_6_Benchmark_v1.3.0.pdf]
 d:$rc_dirs -> ^S\d\dnetfs$;
-!36957 cis_rhel7_linux_rcl.txt
+!37777 cis_rhel7_linux_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -3580,7 +3581,7 @@ d:$rc_dirs -> ^S\d\dnamed$;
 
 [CIS - RHEL7 - X.X.X - Disable standard boot services - NetFS Enabled {PCI_DSS: 2.2.2}] [any] [https://benchmarks.cisecurity.org/tools2/linux/CIS_Red_Hat_Enterprise_Linux_7_Benchmark_v1.1.0.pdf]
 d:$rc_dirs -> ^S\d\dnetfs$;
-!17658 cis_rhel_linux_rcl.txt
+!17946 cis_rhel_linux_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -3869,7 +3870,7 @@ d:/vmfs/volumes -> .vmx$ -> r:^isolation.tools.diskShrink.disable && r:false;
 
 # Configuring the Service Console in ESX 3.5 - 2
 # 2.1
-!34376 cis_sles11_linux_rcl.txt
+!35107 cis_sles11_linux_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -4601,7 +4602,7 @@ d:$rc_dirs -> ^S\d\dnamed$;
 
 [CIS - SLES11 - X.X.X - Disable standard boot services - NetFS Enabled {PCI_DSS: 2.2.2}] [any] [https://benchmarks.cisecurity.org/tools2/linux/CIS_SUSE_Linux_Enterprise_Server_11_Benchmark_v1.1.0.pdf]
 d:$rc_dirs -> ^S\d\dnetfs$;
-!35081 cis_sles12_linux_rcl.txt
+!35822 cis_sles12_linux_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -5343,7 +5344,7 @@ d:$rc_dirs -> ^S\d\dnamed$;
 
 [CIS - SLES12 - X.X.X - Disable standard boot services - NetFS Enabled {PCI_DSS: 2.2.2}] [any] [https://benchmarks.cisecurity.org/tools2/linux/CIS_SUSE_Linux_Enterprise_Server_12_Benchmark_v1.0.0.pdf]
 d:$rc_dirs -> ^S\d\dnetfs$;
-!94877 cis_win2012r2_domainL1_rcl.txt
+!95946 cis_win2012r2_domainL1_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -6413,7 +6414,7 @@ r:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU -> !Sc
 [CIS - Microsoft Windows Server 2012 R2 - 18.9.90.4: Ensure 'No auto-restart with logged on users for scheduled automatic updates installations' is set to 'Disabled'] [any] [https://workbench.cisecurity.org/benchmarks/288]
 r:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU -> NoAutoRebootWithLoggedOnUsers -> !0;
 #
-!28006 cis_win2012r2_domainL2_rcl.txt
+!28353 cis_win2012r2_domainL2_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -6761,7 +6762,7 @@ r:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service -> AllowA
 r:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service\WinRS -> AllowRemoteShellAccess -> !0;
 r:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service\WinRS -> !AllowRemoteShellAccess;
 #
-!100530 cis_win2012r2_memberL1_rcl.txt
+!101665 cis_win2012r2_memberL1_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -7897,7 +7898,7 @@ r:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU -> NoA
 #
 #
 #
-!376002 cis_win2012r2_memberL2_rcl.txt
+!380735 cis_win2012r2_memberL2_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -12631,7 +12632,7 @@ r:HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WinRM\Service\WinRS -> 
 #
 
 
-!16174 rootkit_files.txt
+!16584 rootkit_files.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -13042,7 +13043,7 @@ var/.x/psotnic              ! Suspicious file ::rootkits/Suspicious.php
 */ecmf                      ! Suspicious file ::rootkits/Suspicious.php
 */mirkforce                 ! Suspicious file ::rootkits/Suspicious.php
 */mfclean                   ! Suspicious file ::rootkits/Suspicious.php
-!5548 rootkit_trojans.txt
+!5659 rootkit_trojans.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -13154,7 +13155,7 @@ kill        !/dev/[ab,d-k,m-z]|/dev/[F-Z]|/dev/[A-D]|/dev/[0-9]|proc\.h|bash|tmp
 /etc/hosts  !^[^#]*bitdefender\.com! Anti-virus site on the hosts file
 /etc/hosts  !^[^#]*antivirus\.com! Anti-virus site on the hosts file
 /etc/hosts  !^[^#]*sans\.org! Security site on the hosts file
-!4466 system_audit_rcl.txt
+!4568 system_audit_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -13257,7 +13258,7 @@ d:$web_dirs -> ^.htaccess$ -> r:RewriteCond \S+HTTP_REFERERS \S+google;
 
 [Web vulnerability - .htaccess file compromised - auto append {PCI_DSS: 6.5, 6.6, 11.4}] [any] [http://blog.sucuri.net/2011/05/understanding-htaccess-attacks-part-1.html]
 d:$web_dirs -> ^.htaccess$ -> r:php_value auto_append_file;
-!3285 system_audit_ssh.txt
+!3360 system_audit_ssh.txt
 #  SSH Rootcheck
 #
 # Copyright (C) 2015, Wazuh Inc.
@@ -13333,7 +13334,7 @@ f:$sshd_file -> !r:^\s*LoginGraceTime\s+30\s*$;
 # This should be set to 4.
 [SSH Hardening - 9: Wrong Maximum number of authentication attempts {PCI_DSS: 2.2.4}] [any] [9]
 f:$sshd_file -> !r:^\s*MaxAuthTries\s+4\s*$;
-!5214 win_applications_rcl.txt
+!5349 win_applications_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -13469,7 +13470,7 @@ r:HKEY_LOCAL_MACHINE\Software\ExploreAnywhere Software\SpyBuddy;
 r:HKLM\SOFTWARE\Avenue Media;
 r:HKEY_CLASSES_ROOT\\safesurfinghelper.iebho.1;
 r:HKEY_CLASSES_ROOT\\safesurfinghelper.iebho;
-!4277 win_audit_rcl.txt
+!4359 win_audit_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
@@ -13552,7 +13553,7 @@ r:HKLM\SOFTWARE\Microsoft\WindowsNT\CurrentVersion\Winlogon -> AutoAdminLogon ->
 [Winpcap packet filter driver found {PCI_DSS: 10.6.1}] [any] []
 f:%WINDIR%\System32\drivers\npf.sys;
 f:%WINDIR%\Sysnative\drivers\npf.sys;
-!7314 win_malware_rcl.txt
+!7490 win_malware_rcl.txt
 # Copyright (C) 2015, Wazuh Inc.
 #
 # This program is a free software; you can redistribute it
