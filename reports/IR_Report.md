@@ -37,9 +37,9 @@ Packet #4 shows the malicious query and Packet #6 confirms the PLC accepted and 
 
 ---
 
-## 4. MITRE ATT&CK for ICS v19 Mapping
+## 4. MITRE ATT&CK for ICS v20 Mapping
 
-| Observed Behavior | Protocol / Field | ATT&CK for ICS v19 Technique | Tactic | Evidence |
+| Observed Behavior | Protocol / Field | ATT&CK for ICS v20 Technique | Tactic | Evidence |
 | :--- | :--- | :--- | :--- | :--- |
 | Unauthorized write to PLC memory | `modbus.func_code == 6` | **T1692.001** Unauthorized Message: Command Message | Impact | `attack_modbus.pcap` (Pkt 4) |
 | Alteration of critical process setpoint | `Reference Number: 0`, `Data: 0` | **T0836** Modify Parameter | Impact | Wireshark PCAP Analysis |
@@ -62,8 +62,10 @@ Packet #4 shows the malicious query and Packet #6 confirms the PLC accepted and 
 ---
 
 ## DNP3 Direct Operate (FC5) Evidence
-| Observed Behavior | Protocol / Field | ATT&CK for ICS v19 Technique | Tactic | Evidence |
+| Observed Behavior | Protocol / Field | ATT&CK for ICS v20 Technique | Tactic | Evidence |
 | :--- | :--- | :--- | :--- | :--- |
 | Unauthorized Direct Operate (no prior Select) | `dnp3.al.func == 5` | **T1692.001** Unauthorized Message: Command Message | Impact | `dnp3_direct_operate.pcap` (Pkt 4) |
-| CROB actuation attempt | `Group 12 Var 1 (CROB)` | **T0836** Modify Parameter | Impact | Wireshark DNP3 analysis |
+| CROB actuation attempt | `Group 12 Var 1 (CROB)` | **T1692.001** Unauthorized Message: Command Message | Impact | Wireshark DNP3 analysis |
+
+
 
