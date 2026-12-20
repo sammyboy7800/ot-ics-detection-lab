@@ -7,8 +7,8 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 - `pcaps/attack_modbus.pcap` — Forensic PCAP evidence (884 bytes, 10 packets)
 - `detections/modbus_unauthorized_write.yml` — Sigma detection rule
 - `reports/IR_Report.md` — NIST/IEC 62443 aligned Incident Response report
-- `screenshots/wireshark_modbus_attack.png` — Wireshark evidence
-- `![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack.png)
+- `screenshots/wireshark_modbus_attack_v2.png` — Wireshark evidence
+![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack_v2.png)
 
 ## MITRE ATT&CK for ICS Mapping
 | Behavior | Field | Technique |
