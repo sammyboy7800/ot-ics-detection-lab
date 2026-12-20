@@ -10,10 +10,10 @@ Simulated unauthenticated Modbus/TCP FC06 and DNP3 FC05 attacks and produced for
 - **2 Sigma rules written:** `detections/modbus_unauthorized_write.yml`, `detections/dnp3_direct_operate.yml`
 - **2 Suricata alerts confirmed** via offline PCAP replay: SID `9000002` (Modbus), SID `9000003` (DNP3)
 - **MITRE ATT&CK for ICS v20 mapping:**
-  - **T1692.001** â€” Unauthorized Message: Command Message
-  - **T0836** â€” Modify Parameter
+  - **T1692.001** --" Unauthorized Message: Command Message
+  - **T0836** --" Modify Parameter
 - **Forensic evidence:** `pcaps/`, clean Wireshark screenshots, Suricata alert screenshots
-- **IR report:** `reports/IR_Report.md` â€” structured around NIST SP 800-61 phases
+- **IR report:** `reports/IR_Report.md` --” structured around NIST SP 800-61 phases
 - **SIEM lab stack:** Zeek and Wazuh deployed in the Docker lab for network/host telemetry and log management; confirmed network detections shown here come from offline Suricata PCAP replay
 
 ## Lab use only
@@ -61,7 +61,7 @@ flowchart LR
    Expected: `[1:9000003:1] ICS DNP3 Direct Operate (FC05)`
 
 ## What I learned
-- Modbus/TCP and DNP3 often lack native authentication; detection must inspect function codes, register indices, and control blocks â€” not just IPs and ports.
+- Modbus/TCP and DNP3 often lack native authentication; detection must inspect function codes, register indices, and control blocks --” not just IPs and ports.
 - PCAP replay with checksum offloading requires `suricata -k none` so TCP streams reassemble and application-layer rules match.
 - Suricata disables industrial protocol parsers such as DNP3 by default; they must be enabled before app-layer keywords like `dnp3_func` can fire.
 - A detection is credible when the alert, PCAP, Sigma rule, and ATT&CK mapping are reproducible from the same lab run.
@@ -78,10 +78,10 @@ flowchart LR
 | CROB actuation attempt | Group 12 Var 1 (CROB) | **T1692.001 Unauthorized Message: Command Message** |
 
 ### Modbus Coverage
-- `pcaps/attack_modbus.pcap` â€” Modbus FC06 forensic PCAP (10 packets)
-- `detections/modbus_unauthorized_write.yml` â€” Sigma rule (Modbus FC06)
-- `screenshots/wireshark_modbus_attack_v3.png` â€” clean Wireshark evidence
-- `screenshots/suricata_modbus_alert.png` â€” cropped Suricata Modbus alert
+- `pcaps/attack_modbus.pcap` --” Modbus FC06 forensic PCAP (10 packets)
+- `detections/modbus_unauthorized_write.yml` --” Sigma rule (Modbus FC06)
+- `screenshots/wireshark_modbus_attack_v3.png` --” clean Wireshark evidence
+- `screenshots/suricata_modbus_alert.png` --” cropped Suricata Modbus alert
 
 ![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack_v3.png)
 
@@ -95,10 +95,10 @@ Suricata alert from offline replay of `pcaps/attack_modbus.pcap`:
 ![Suricata Modbus Alert](screenshots/suricata_modbus_alert.png)
 
 ### DNP3 Coverage
-- `pcaps/dnp3_direct_operate.pcap` â€” DNP3 FC05 forensic PCAP (8 packets)
-- `detections/dnp3_direct_operate.yml` â€” Sigma rule (DNP3 FC05)
-- `screenshots/wireshark_dnp3_direct_operate_v3.png` â€” clean Wireshark evidence
-- `screenshots/suricata_dnp3_alert.png` â€” Suricata DNP3 alert
+- `pcaps/dnp3_direct_operate.pcap` --” DNP3 FC05 forensic PCAP (8 packets)
+- `detections/dnp3_direct_operate.yml` --” Sigma rule (DNP3 FC05)
+- `screenshots/wireshark_dnp3_direct_operate_v3.png` --” clean Wireshark evidence
+- `screenshots/suricata_dnp3_alert.png` --” Suricata DNP3 alert
 
 ![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate_v3.png)
 
