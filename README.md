@@ -7,8 +7,8 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 - `pcaps/attack_modbus.pcap` — Forensic PCAP evidence (884 bytes, 10 packets)
 - `detections/modbus_unauthorized_write.yml` — Sigma detection rule
 - `reports/IR_Report.md` — NIST/IEC 62443 aligned Incident Response report
-- `screenshots/wireshark_modbus_attack_v2.png` — Wireshark evidence
-![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack_v2.png)
+- `screenshots/wireshark_modbus_attack_v3.png` — Wireshark evidence
+![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack_v3.png)
 
 ## MITRE ATT&CK for ICS Mapping
 | Behavior | Field | Technique |
@@ -19,9 +19,9 @@ Docker-based OT lab modeled on a utility water booster station using OpenPLC, Ze
 ## DNP3 Coverage
 - `pcaps/dnp3_direct_operate.pcap` — DNP3 Direct Operate (FC5) PCAP evidence
 - `detections/dnp3_direct_operate.yml` — Sigma rule mapped to **T1692.001** and **T0836**
-- `screenshots/wireshark_dnp3_direct_operate.png` — Wireshark evidence
+- `screenshots/wireshark_dnp3_direct_operate_v3.png` — Wireshark evidence
 
-![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate.png)
+![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate_v3.png)
 
 
 ## Detection Validation (Suricata Alert)
