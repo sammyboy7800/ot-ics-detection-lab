@@ -47,7 +47,7 @@ Packet #4 shows the malicious query and Packet #6 confirms the PLC accepted and 
 
 ---
 
-## 5. Recommendations and Mitigation (IEC 62443)
+## 5. Recommendations and Mitigation (referencing IEC 62443 controls)
 1. **Network Segmentation:** Restrict Modbus/TCP port 502 strictly to authorized HMI/EWS IP addresses via OT firewall rules.
 2. **Deep Packet Inspection (DPI):** Deploy an ICS-aware firewall to allow read-only polling (FC01-04) while blocking unauthorized write function codes (FC05, FC06, FC15, FC16).
 3. **Protocol Security Upgrades:** Migrate to Modbus/TCP Security (TLS) or DNP3 Secure Authentication (SAv5) where feasible.
@@ -66,3 +66,4 @@ Packet #4 shows the malicious query and Packet #6 confirms the PLC accepted and 
 | :--- | :--- | :--- | :--- | :--- |
 | Unauthorized Direct Operate (no prior Select) | `dnp3.al.func == 5` | **T1692.001** Unauthorized Message: Command Message | Impact | `dnp3_direct_operate.pcap` (Pkt 4) |
 | CROB actuation attempt | `Group 12 Var 1 (CROB)` | **T0836** Modify Parameter | Impact | Wireshark DNP3 analysis |
+

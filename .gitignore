@@ -24,3 +24,6 @@ opensearch_data/
 # Python
 __pycache__/
 *.pyc
+
+# Wazuh generated merged config (regenerates on agent restart)
+config/wazuh/shared/default/merged.mg
