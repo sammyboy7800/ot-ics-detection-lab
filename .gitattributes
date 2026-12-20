@@ -2,3 +2,5 @@
 *.pcapng linguist-detectable=false
 *.pcap binary
 *.pcapng binary
+*.mg linguist-detectable=false
+*.mg linguist-generated=true
