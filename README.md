@@ -1,34 +1,27 @@
-﻿# OT/ICS Detection Lab: Modbus & DNP3 Attack Simulation & Detection Engineering
+# OT/ICS Detection Lab: Modbus & DNP3 Attack Simulation & Detection Engineering
 
-## Overview
-Docker-based OT lab modeled on a utility water booster station using OpenPLC, Zeek, Suricata, and Wazuh. Simulated unauthenticated Modbus/TCP FC06 and DNP3 Direct Operate (FC05) attacks and produced protocol-level detection rules, PCAP evidence, and incident response documentation.
+## 3-line summary
+Built a Docker-based OT/ICS lab modeled on a utility water booster station using OpenPLC, Zeek, Suricata, and Wazuh.  
+Simulated unauthenticated Modbus/TCP FC06 and DNP3 FC05 attacks and produced forensic PCAPs, Sigma rules, Suricata alerts, and an incident response report.  
+**Result:** 2 attacks simulated, 2 Sigma rules written, 2 Suricata alerts confirmed, MITRE ATT&CK for ICS v19 mappings, and an IEC 62443-aligned IR report.
 
-## Artifacts
-- `pcaps/attack_modbus.pcap` — Forensic PCAP evidence (884 bytes, 10 packets)
-- `detections/modbus_unauthorized_write.yml` — Sigma detection rule
-- `reports/IR_Report.md` — NIST/IEC 62443 aligned Incident Response report
-- `screenshots/wireshark_modbus_attack_v3.png` — Wireshark evidence
-![Wireshark Modbus FC06 Attack](screenshots/wireshark_modbus_attack_v3.png)
+## Key results
+- **2 attacks simulated:** Modbus FC06 Write Single Register; DNP3 FC05 Direct Operate
+- **2 Sigma rules written:** `detections/modbus_unauthorized_write.yml`, `detections/dnp3_direct_operate.yml`
+- **2 Suricata alerts confirmed** via offline PCAP replay: SID `9000002` (Modbus), SID `9000003` (DNP3)
+- **MITRE ATT&CK for ICS v19 mapping:**
+  - **T1692.001** — Unauthorized Message: Command Message
+  - **T0836** — Modify Parameter
+- **Forensic evidence:** `pcaps/`, clean Wireshark screenshots, Suricata alert screenshots
+- **Incident Response report:** `reports/IR_Report.md` aligned with NIST SP 800-61 / IEC 62443
+- **SIEM lab stack:** Zeek and Wazuh deployed in the Docker lab for network/host telemetry and log management; confirmed network detections shown here are validated via Suricata PCAP replay
 
-## MITRE ATT&CK for ICS Mapping
-| Behavior | Field | Technique |
-|---|---|---|
-| Unauthorized Modbus write | `modbus.func_code == 6` | **T1692.001** Unauthorized Command Message |
-| Setpoint manipulation | Register 0 = 0 | **T0836** Modify Parameter |
+## Architecture
 
-## DNP3 Coverage
-- `pcaps/dnp3_direct_operate.pcap` — DNP3 Direct Operate (FC5) PCAP evidence
-- `detections/dnp3_direct_operate.yml` — Sigma rule mapped to **T1692.001** and **T0836**
-- `screenshots/wireshark_dnp3_direct_operate_v3.png` — Wireshark evidence
-
-![Wireshark DNP3 Direct Operate](screenshots/wireshark_dnp3_direct_operate_v3.png)
-
-
-## Detection Validation (Suricata Alert)
-
-Suricata detected the Modbus FC06 write during offline PCAP replay (`pcaps/attack_modbus.pcap`):
-
-    [1:9000002:2] ICS Modbus Write Single Register
-    {TCP} 172.22.0.6:40904 -> 172.22.0.4:502
-
-![Suricata Alert](screenshots/suricata_modbus_alert.png)
+```mermaid
+flowchart LR
+    A["Attacker Container<br/>pymodbus / raw DNP3"] -->|"Modbus FC06 :502<br/>DNP3 FC05 :20000"| P["OpenPLC Simulator<br/>Water Booster Station"]
+    P --> Z["Zeek NSM"]
+    P --> S["Suricata IDS<br/>ics-local.rules"]
+    Z --> W["Wazuh Manager / Dashboard"]
+    S --> W
