@@ -31,4 +31,4 @@ Suricata detected the Modbus FC06 write during offline PCAP replay (`pcaps/attac
     [1:9000002:2] ICS Modbus Write Single Register
     {TCP} 172.22.0.6:40904 -> 172.22.0.4:502
 
-![Suricata Alert](screenshots/suricata_alert.png)
+![Suricata Alert](screenshots/suricata_modbus_alert.png)
